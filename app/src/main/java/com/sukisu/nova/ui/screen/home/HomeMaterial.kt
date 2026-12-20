@@ -182,7 +182,6 @@ fun HomePagerMaterial(
                 WarningCard(customText(CustomTextKey.HOME_WARN_ROOT_FAILED))
             }
             if (state.isPreviewMode && !state.hideHomeWarnings) {
-                WarningCard(customText(CustomTextKey.HOME_WARN_PREVIEW_MODE), level = WarningLevel.Notice)
             }
             if (state.showAiHomeCard && AiFeatureBridge.isAvailable) {
                 AiFeatureBridge.HomeCard(onOpenChat = actions.onOpenAi)

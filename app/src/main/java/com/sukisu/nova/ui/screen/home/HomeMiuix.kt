@@ -201,9 +201,6 @@ fun HomePagerMiuix(
                         if (state.showRootWarning) {
                             WarningCard(customText(CustomTextKey.HOME_WARN_ROOT_FAILED))
                         }
-                        if (state.isPreviewMode && !state.hideHomeWarnings) {
-                            WarningCard(customText(CustomTextKey.HOME_WARN_PREVIEW_MODE), level = WarningLevel.Notice)
-                        }
                         if (state.showAiHomeCard && AiFeatureBridge.isAvailable) {
                             // MD3 card inside the Miuix page: use the MD3 scheme of the appearance settings.
                             AiAssistantMaterialTheme {
