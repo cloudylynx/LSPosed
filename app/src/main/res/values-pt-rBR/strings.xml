@@ -151,7 +151,7 @@
     <string name="home_learn_kernelsu_url">https://sukisu.org/guide/</string>
     <string name="home_click_to_learn_kernelsu">Saiba como instalar o SukiSU e usar os módulos</string>
     <string name="home_support_title">Apoie-nos</string>
-    <string name="home_support_content">SukiSU sempre foi e sempre será, gratuito e de código aberto. No entanto, você pode nos ajudar enviando uma pequena doação.</string>
+    <string name="home_support_content"></string>
     <string name="about_contributors">Principais colaboradores</string>
     <string name="about_contributors_hint">Arraste para explorar, pince para dar zoom, toque em um avatar para abrir o perfil.</string>
     <string name="about_wordmark_hint">Cada letra é o nome de um colaborador. Pince para ampliar.</string>

@@ -189,7 +189,7 @@ fun SplashScreen(
                             )
                             Spacer(modifier = Modifier.height(4.dp))
                             Text(
-                                text = "LSPosed next",
+                                text = "LSPosed NEXT",
                                 color = fgColor.copy(alpha = 0.55f),
                                 fontSize = 12.sp,
                                 fontWeight = FontWeight.Medium,

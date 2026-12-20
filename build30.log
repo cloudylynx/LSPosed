@@ -1,0 +1,18 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.9.3/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+Type-safe project accessors is an incubating feature.
+
+> Configure project :ai-api
+WARNING: The option setting 'android.r8.maxWorkers=4' is experimental.
+The current default is '1'.
+Add android.sync.suppressAgpWarnings=UNSUPPORTED_PROJECT_OPTION_USE to the gradle.properties file to suppress this warning.
+
+> Configure project :app
+Apksign fallbacks to use debug signature as null does not exist
+
+> Task :app:bundleKpmModules
+Using KPM modules from preferred release kpm-ci
+Bundled 8 kpm.ko file(s) from release kpm-ci
+
+> Task :app:downloadKpmTools
+Using KPM tools from release kpm-ci
