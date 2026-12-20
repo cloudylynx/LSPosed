@@ -143,6 +143,7 @@ import com.sukisu.nova.ui.screen.executemoduleaction.ExecuteModuleActionScreen
 import com.sukisu.nova.ui.screen.flash.FlashScreen
 import com.sukisu.nova.ui.screen.home.HomePager
 import com.sukisu.nova.ui.screen.install.InstallScreen
+import com.sukisu.nova.ui.screen.install.LsposedInstallScreen
 import com.sukisu.nova.ui.screen.kernelmodules.KernelModuleInstallerScreen
 import com.sukisu.nova.ui.screen.kpm.KpmDetailScreen
 import com.sukisu.nova.ui.screen.kpm.KpmScreen
@@ -490,7 +491,7 @@ class MainActivity : ComponentActivity() {
                                     moduleViewModel
                                 )
                             }
-                            entry<Route.Install>(swipeDismiss = swipeDismiss) { key -> InstallScreen(preselectedKernelUri = key.preselectedKernelUri) }
+                            entry<Route.Install>(swipeDismiss = swipeDismiss) { LsposedInstallScreen() }
                             entry<Route.Flash>(swipeDismiss = if (flashBackEnabled) swipeDismiss else NavSwipeDirection.None) { key ->
                                 FlashScreen(
                                     key.flashIt,
