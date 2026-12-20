@@ -189,7 +189,7 @@ fun SplashScreen(
                             )
                             Spacer(modifier = Modifier.height(4.dp))
                             Text(
-                                text = "Kernel-based Root Solution",
+                                text = "LSPosed next",
                                 color = fgColor.copy(alpha = 0.55f),
                                 fontSize = 12.sp,
                                 fontWeight = FontWeight.Medium,
@@ -206,7 +206,7 @@ fun SplashScreen(
                     enter = fadeIn(tween(450, delayMillis = 260, easing = FastOutSlowInEasing)),
                 ) {
                     Text(
-                        text = "What you like, you permit; what you permit, you govern.",
+                        text = "A refined LSPosed experience",
                         color = fgColor.copy(alpha = 0.35f),
                         fontSize = 11.sp,
                         fontWeight = FontWeight.Medium,

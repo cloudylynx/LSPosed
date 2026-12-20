@@ -80,7 +80,7 @@ data class ModuleUiState(
     val confirmDialogState: ModuleConfirmDialogState? = null,
 ) {
     val installButtonVisible: Boolean
-        get() = !(isSafeMode || magiskInstalled)
+        get() = false // LSPosed fork: hide the "install module" FAB
 }
 
 @Immutable

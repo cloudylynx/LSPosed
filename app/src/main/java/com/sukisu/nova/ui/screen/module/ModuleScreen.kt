@@ -26,6 +26,7 @@ import kotlinx.coroutines.launch
 import com.sukisu.nova.R
 import com.sukisu.nova.data.script.ScriptRepository
 import com.sukisu.nova.ui.LocalUiMode
+import com.sukisu.nova.ui.LocalMainPagerState
 import com.sukisu.nova.ui.UiMode
 import com.sukisu.nova.ui.component.SearchStatus
 import com.sukisu.nova.ui.navigation3.LocalNavigator
@@ -47,6 +48,7 @@ fun ModulePager(
 ) {
     val uiMode = LocalUiMode.current
     val navigator = LocalNavigator.current
+    val mainPagerState = LocalMainPagerState.current
     val context = LocalContext.current
     val resource = LocalResources.current
     val lifecycleOwner = LocalLifecycleOwner.current
@@ -150,7 +152,7 @@ fun ModulePager(
             }
             viewModel.dismissConfirmRequest()
         },
-        onOpenRepo = { navigator.push(Route.ModuleRepo) },
+        onOpenRepo = { mainPagerState.animateToPage(2) }, // LSPosed repo page
         onOpenKernelModules = { navigator.push(Route.KernelModules) },
         onToggleSortActionFirst = {
             viewModel.toggleSortActionFirst()

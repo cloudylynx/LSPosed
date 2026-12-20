@@ -172,10 +172,9 @@ object Natives {
     fun isPreviewMode(): Boolean = !isManager && rootAvailable()
 
     fun isFullFeatured(): Boolean {
-        val kernelFullVersion = getFullVersion()
-        return (kernelFullVersion != null && isVersionLessThan(kernelFullVersion, MINIMAL_SUPPORTED_KERNEL_FULL)) ||
-                isManager && kernelUAPIVersion == managerUAPIVersion && rootAvailable() ||
-                isPreviewMode()
+        // LSPosed reskin: always expose the full SukiSU UI (bottom bar + all pages).
+        // Pages tolerate a missing KernelSU kernel via their preview/no-root paths.
+        return true
     }
 
     @Keep

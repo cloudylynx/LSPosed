@@ -1,0 +1,4 @@
+/home/justinlee/data2/dev/lsp-ksu-ui/app/.cxx/Debug/136d2lf2/arm64-v8a/CMakeFiles/kernelsu.dir
+/home/justinlee/data2/dev/lsp-ksu-ui/app/.cxx/Debug/136d2lf2/arm64-v8a/CMakeFiles/adbroot.dir
+/home/justinlee/data2/dev/lsp-ksu-ui/app/.cxx/Debug/136d2lf2/arm64-v8a/CMakeFiles/edit_cache.dir
+/home/justinlee/data2/dev/lsp-ksu-ui/app/.cxx/Debug/136d2lf2/arm64-v8a/CMakeFiles/rebuild_cache.dir

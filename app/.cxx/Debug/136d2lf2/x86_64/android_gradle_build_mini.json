@@ -1,0 +1,33 @@
+{
+  "buildFiles": [
+    "/home/justinlee/data2/dev/lsp-ksu-ui/app/src/main/cpp/CMakeLists.txt"
+  ],
+  "cleanCommandsComponents": [
+    [
+      "/home/justinlee/data2/toolchains/android-sdk/cmake/3.22.1/bin/ninja",
+      "-C",
+      "/home/justinlee/data2/dev/lsp-ksu-ui/app/.cxx/Debug/136d2lf2/x86_64",
+      "clean"
+    ]
+  ],
+  "buildTargetsCommandComponents": [
+    "/home/justinlee/data2/toolchains/android-sdk/cmake/3.22.1/bin/ninja",
+    "-C",
+    "/home/justinlee/data2/dev/lsp-ksu-ui/app/.cxx/Debug/136d2lf2/x86_64",
+    "{LIST_OF_TARGETS_TO_BUILD}"
+  ],
+  "libraries": {
+    "adbroot::@6890427a1f51a3e7e1df": {
+      "artifactName": "adbroot",
+      "abi": "x86_64",
+      "output": "/home/justinlee/data2/dev/lsp-ksu-ui/app/build/intermediates/cxx/Debug/136d2lf2/obj/x86_64/libadbroot.so",
+      "runtimeFiles": []
+    },
+    "kernelsu::@6890427a1f51a3e7e1df": {
+      "artifactName": "kernelsu",
+      "abi": "x86_64",
+      "output": "/home/justinlee/data2/dev/lsp-ksu-ui/app/build/intermediates/cxx/Debug/136d2lf2/obj/x86_64/libkernelsu.so",
+      "runtimeFiles": []
+    }
+  }
+}

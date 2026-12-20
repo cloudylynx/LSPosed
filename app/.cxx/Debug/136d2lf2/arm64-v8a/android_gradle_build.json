@@ -1,0 +1,45 @@
+{
+  "buildFiles": [
+    "/home/justinlee/data2/dev/lsp-ksu-ui/app/src/main/cpp/CMakeLists.txt"
+  ],
+  "cleanCommandsComponents": [
+    [
+      "/home/justinlee/data2/toolchains/android-sdk/cmake/3.22.1/bin/ninja",
+      "-C",
+      "/home/justinlee/data2/dev/lsp-ksu-ui/app/.cxx/Debug/136d2lf2/arm64-v8a",
+      "clean"
+    ]
+  ],
+  "buildTargetsCommandComponents": [
+    "/home/justinlee/data2/toolchains/android-sdk/cmake/3.22.1/bin/ninja",
+    "-C",
+    "/home/justinlee/data2/dev/lsp-ksu-ui/app/.cxx/Debug/136d2lf2/arm64-v8a",
+    "{LIST_OF_TARGETS_TO_BUILD}"
+  ],
+  "libraries": {
+    "adbroot::@6890427a1f51a3e7e1df": {
+      "toolchain": "toolchain",
+      "abi": "arm64-v8a",
+      "artifactName": "adbroot",
+      "output": "/home/justinlee/data2/dev/lsp-ksu-ui/app/build/intermediates/cxx/Debug/136d2lf2/obj/arm64-v8a/libadbroot.so",
+      "runtimeFiles": []
+    },
+    "kernelsu::@6890427a1f51a3e7e1df": {
+      "toolchain": "toolchain",
+      "abi": "arm64-v8a",
+      "artifactName": "kernelsu",
+      "output": "/home/justinlee/data2/dev/lsp-ksu-ui/app/build/intermediates/cxx/Debug/136d2lf2/obj/arm64-v8a/libkernelsu.so",
+      "runtimeFiles": []
+    }
+  },
+  "toolchains": {
+    "toolchain": {
+      "cCompilerExecutable": "/home/justinlee/data2/toolchains/android-sdk/ndk/30.0.16248370/toolchains/llvm/prebuilt/linux-x86_64/bin/clang.lld",
+      "cppCompilerExecutable": "/home/justinlee/data2/toolchains/android-sdk/ndk/30.0.16248370/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++.lld"
+    }
+  },
+  "cFileExtensions": [],
+  "cppFileExtensions": [
+    "cc"
+  ]
+}

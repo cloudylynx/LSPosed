@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="home">主页</string>
-    <string name="home_not_installed">未安装</string>
-    <string name="home_click_to_install">点击安装</string>
-    <string name="home_working">工作中</string>
-    <string name="home_working_version">版本：%s</string>
+    <string name="home_not_installed">LSPosed 未安装</string>
+    <string name="home_click_to_install">LSPosed NEXT永久免费禁止倒卖</string>
+    <string name="home_working">已激活</string>
+    <string name="home_working_version">LSPosed %s</string>
     <string name="home_lkm_update_available">内嵌 LKM 有可用更新，点击更新</string>
     <string name="home_lkm_custom">自定义</string>
     <string name="home_unsupported">不支持</string>
-    <string name="home_unsupported_reason">内核上未检测到 SukiSU 驱动程序，内核错误?</string>
+    <string name="home_unsupported_reason">LSPosed NEXT永久免费禁止倒卖</string>
     <string name="home_device_model">设备型号</string>
     <string name="home_kernel">内核版本</string>
     <string name="home_manager_version">管理器版本</string>
@@ -142,7 +142,7 @@
     <string name="home_click_to_learn_kernelsu">了解如何安装 SukiSU 以及如何开发模块</string>
     <string name="home_support_title">支持开发</string>
     <string name="home_support_content">SukiSU 将保持免费开源，向开发者捐赠以表示支持</string>
-    <string name="about_source_code"><![CDATA[在 %1$s 查看源码<br/>加入我们的 %2$s 频道<br/><br/>图标以特别的形式授权，怡子曰曰绘制，版权明风OuO所有。矢量化图标由本项目提供。]]></string>
+    <string name="about_source_code"><![CDATA[%1$s<br/>开源协议：MIT License（永久免费，禁止倒卖）。<br/>基于 LSPosed 与 SukiSU Nova UI。]]></string>
     <string name="profile_default">默认</string>
     <string name="profile_template">模板</string>
     <string name="profile_custom">自定义</string>
@@ -1443,7 +1443,7 @@
     <string name="superuser_filter_system">系统</string>
     <string name="superuser_granted_summary">已授权 %1$d / %2$d 个应用</string>
     <string name="module_summary">%1$d 个启用 · %2$d 个可更新</string>
-    <string name="home_preview_mode">未检测到 SukiSU 内核。当前已有 root 权限，页面以预览模式打开；内核相关功能不会生效。</string>
+    <string name="home_preview_mode"></string>
     <string name="dynamic_manager_title">动态管理器</string>
     <string name="dynamic_manager_summary">管理额外受信任的 SukiSU 管理器</string>
     <string name="dynamic_manager_enabled">启用动态管理器</string>

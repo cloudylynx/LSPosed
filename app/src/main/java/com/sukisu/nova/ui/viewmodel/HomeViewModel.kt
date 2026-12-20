@@ -49,6 +49,7 @@ import com.sukisu.nova.data.repository.KEY_SHOW_HOME_CARD_IMAGE_WITHOUT_BACKGROU
 import java.io.File
 import com.sukisu.nova.getKernelVersion
 import com.sukisu.nova.ksuApp
+import com.sukisu.nova.lsposed.LsposedData
 import com.sukisu.nova.ui.screen.home.HomeLoadState
 import com.sukisu.nova.ui.screen.home.HomeUiState
 import com.sukisu.nova.ui.screen.home.SystemInfo
@@ -382,9 +383,15 @@ class HomeViewModel(
     }
 
     private suspend fun buildState(): HomeUiState {
+        // LSPosed reskin: read the real framework state; feed it into the existing
+        // SukiSU UI fields so the cards render unchanged with LSPosed content.
+        val lspStatus = LsposedData.status()
+        val lspModules = LsposedData.modules(ksuApp)
         val kernelVersion = getKernelVersion()
         val isManager = Natives.isManager
-        val ksuVersion = if (isManager) Natives.version else null
+        val ksuVersion: Int? = if (lspStatus.installed) 1 else null
+        val lspVersion = lspStatus.version
+        val lspApi = lspStatus.api
         val kernelUAPIVersion = if (isManager) Natives.kernelUAPIVersion else null
         val managerUAPIVersion = Natives.managerUAPIVersion
         val lkmMode = ksuVersion?.let { if (kernelVersion.isGKI()) Natives.isLkmMode else null }
@@ -436,7 +443,7 @@ class HomeViewModel(
             isRootAvailable = isRootAvailable,
             isPreviewMode = isPreviewMode,
             superuserCount = counts.first,
-            moduleCount = counts.second,
+            moduleCount = if (lspStatus.installed) lspModules.size else counts.second,
             kpmCount = counts.third,
             isSafeMode = Natives.isSafeMode,
             isLateLoadMode = Natives.isLateLoadMode,
@@ -467,8 +474,8 @@ class HomeViewModel(
             latestVersionInfo = LatestVersionInfo(),
             currentManagerVersionCode = managerVersion.versionCode,
             systemInfo = SystemInfo(
-                kernelVersion = Os.uname().release,
-                managerVersion = "${managerVersion.versionName} (${managerVersion.versionCode}-${managerUAPIVersion})",
+                kernelVersion = if (lspStatus.installed) lspApi else Os.uname().release,
+                managerVersion = if (lspStatus.installed) "$lspVersion ($lspApi)" else "${managerVersion.versionName} (${managerVersion.versionCode}-${managerUAPIVersion})",
                 deviceModel = resolveDeviceName(),
                 kernelFullVersion = kernelFullVersion,
                 fingerprint = Build.FINGERPRINT,

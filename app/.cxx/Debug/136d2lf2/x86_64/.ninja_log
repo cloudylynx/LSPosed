@@ -1,0 +1,6 @@
+# ninja log v5
+3	545	1797736710577526710	CMakeFiles/kernelsu.dir/ksu.cc.o	a03419285605355e
+0	742	1797736710766526782	CMakeFiles/kernelsu.dir/jni.cc.o	72f0d37972d6386a
+742	831	1797736710872526822	/home/justinlee/data2/dev/lsp-ksu-ui/app/build/intermediates/cxx/Debug/136d2lf2/obj/x86_64/libkernelsu.so	183b821ab63c0bcb
+3	1295	1797736711335526997	CMakeFiles/adbroot.dir/adbroot.cc.o	96082edcc3a5b0e
+1296	1494	1797736711523527068	/home/justinlee/data2/dev/lsp-ksu-ui/app/build/intermediates/cxx/Debug/136d2lf2/obj/x86_64/libadbroot.so	10dbcc71fe5e4645

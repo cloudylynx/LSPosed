@@ -175,8 +175,8 @@ private fun kpmDownload(url: String, target: File): File {
 }
 
 val isPrBuild = project.findProperty("IS_PR_BUILD")?.toString()?.toBoolean() ?: false
-val defaultManagerPackageName = if (isPrBuild) "com.sukisu.nova.pr" else "com.sukisu.nova"
-val defaultManagerName = if (isPrBuild) "SukiSU PR" else "SukiSU Nova"
+val defaultManagerPackageName = "org.lsposed.next"
+val defaultManagerName = "LSPosed next"
 val managerPackageName = project.findProperty("KSU_PACKAGE_NAME")?.toString() ?: defaultManagerPackageName
 val managerName = project.findProperty("KSU_NAME")?.toString() ?: defaultManagerName
 
@@ -215,8 +215,18 @@ val baseCppFlags = baseCFlags + "-fno-rtti"
 android {
     namespace = "com.sukisu.nova"
 
+    signingConfigs {
+        create("lspnext") {
+            storeFile = file("../lspnext.jks")
+            storePassword = "lspnext2026"
+            keyAlias = "lspnext"
+            keyPassword = "lspnext2026"
+        }
+    }
+
     buildTypes {
         debug {
+            signingConfig = signingConfigs.getByName("lspnext")
             externalNativeBuild {
                 cmake {
                     arguments += listOf("-DCMAKE_CXX_FLAGS_DEBUG=-Og", "-DCMAKE_C_FLAGS_DEBUG=-Og")
@@ -224,6 +234,7 @@ android {
             }
         }
         release {
+            signingConfig = signingConfigs.getByName("lspnext")
             isMinifyEnabled = true
             isShrinkResources = true
             vcsInfo.include = false

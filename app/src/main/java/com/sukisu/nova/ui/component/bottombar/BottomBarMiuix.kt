@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Cloud
 import androidx.compose.material.icons.rounded.Cottage
 import androidx.compose.material.icons.rounded.Extension
 import androidx.compose.material.icons.rounded.Security
@@ -144,8 +145,8 @@ enum class BottomBarDestination(
     val key: String,
 ) {
     Home(CustomTextKey.PAGE_HOME, Icons.Rounded.Cottage, "home"),
-    SuperUser(CustomTextKey.PAGE_SUPERUSER, Icons.Rounded.Security, "superuser"),
-    Module(CustomTextKey.PAGE_MODULES, Icons.Rounded.Extension, "module"),
+    SuperUser(CustomTextKey.PAGE_MODULES, Icons.Rounded.Extension, "superuser"),
+    Module(CustomTextKey.PAGE_REPO, Icons.Rounded.Cloud, "module"),
     Setting(CustomTextKey.PAGE_SETTINGS, Icons.Rounded.Settings, "setting")
 }
 

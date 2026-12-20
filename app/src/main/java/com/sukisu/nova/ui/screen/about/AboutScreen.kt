@@ -39,13 +39,13 @@ fun AboutScreen() {
     val settingsState by viewModel.uiState.collectAsStateWithLifecycle()
     val htmlString = stringResource(
         id = R.string.about_source_code,
-        "<b><a href=\"https://git.nya.shirkneko.top:20003/shirkneko/SukiSU\">GitHub</a></b>",
+        "<b><a href=\"https://github.com/cloudylynx/LSPosed-next\">GitHub</a></b>",
         "<b><a href=\"https://t.me/SukiKSU\">Telegram</a></b>",
     )
     val state = AboutUiState(
         title = customText(CustomTextKey.PAGE_ABOUT),
         appName = stringResource(R.string.app_name),
-        versionName = BuildConfig.VERSION_NAME,
+        versionName = "By Sandrone",
         icon = BuiltinAppIcons.find(settingsState.appIconId),
         links = extractLinks(htmlString),
         checkUpdate = settingsState.checkUpdate,
