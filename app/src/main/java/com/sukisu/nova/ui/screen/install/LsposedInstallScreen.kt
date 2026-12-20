@@ -1,5 +1,6 @@
 package com.sukisu.nova.ui.screen.install
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -40,7 +41,8 @@ import com.sukisu.nova.lsposed.LsposedInstaller
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
-private const val DISCLAIMER = "刷机有风险，ROOT需谨慎。\n数据不备份，机主两行泪。"
+private const val BANNER = "刷机有风险，ROOT需谨慎。\n数据不备份，机主两行泪。"
+private const val DISCLAIMER = "我已了解刷入模块可能导致数据丢失或设备损坏，由此产生的一切后果由本人自行承担，与作者无关。"
 
 private enum class Phase { CHECKING, NO_ROOT, READY, WORKING, DONE, FAILED }
 
@@ -110,7 +112,7 @@ fun LsposedInstallScreen() {
     val accepted = typed.value.trim() == DISCLAIMER && secondsLeft.value == 0
 
     Column(
-        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp),
+        Modifier.fillMaxSize().background(MaterialTheme.colorScheme.surface).verticalScroll(rememberScrollState()).padding(20.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         Text("Install LSPosed", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
@@ -139,7 +141,7 @@ fun LsposedInstallScreen() {
                             Spacer(Modifier.size(10.dp))
                             Text("Root: ${rootKind.value.label}", fontWeight = FontWeight.Bold)
                         }
-                        Text(DISCLAIMER, color = MaterialTheme.colorScheme.error, fontWeight = FontWeight.Medium)
+                        Text(BANNER, color = MaterialTheme.colorScheme.error, fontWeight = FontWeight.Medium)
                         Text("将下载并刷入官方 LSPosed + ZygiskNext 模块。")
                         Button(
                             onClick = { typed.value = ""; showDisclaimer.value = true },
