@@ -717,10 +717,8 @@ suspend fun getAvailablePartitions(): List<String> = withContext(Dispatchers.IO)
 }
 
 fun hasMagisk(): Boolean {
-    val shell = getRootShell(true)
-    val result = shell.newJob().add("which magisk").exec()
-    Log.i(TAG, "has magisk: ${result.isSuccess}")
-    return result.isSuccess
+    // LSPosed NEXT: Magisk is a supported root solution, not a conflict.
+    return false
 }
 
 suspend fun isSepolicyValid(rules: String): Boolean = withContext(Dispatchers.IO) {

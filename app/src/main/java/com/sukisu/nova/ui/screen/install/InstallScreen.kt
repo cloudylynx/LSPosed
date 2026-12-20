@@ -6,6 +6,15 @@ import android.app.Activity
 import android.content.Intent
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -15,18 +24,21 @@ import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.dropUnlessResumed
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import com.sukisu.nova.R
 import com.sukisu.nova.getKernelRelease
 import com.sukisu.nova.getKernelVersion
 import com.sukisu.nova.ksuApp
+import com.sukisu.nova.lsposed.LsposedInstaller
 import com.sukisu.nova.ui.LocalUiMode
 import com.sukisu.nova.ui.UiMode
 import com.sukisu.nova.ui.component.choosekmidialog.ChooseKmiDialog
@@ -57,6 +69,11 @@ import androidx.compose.ui.platform.LocalResources
 import com.sukisu.nova.ui.component.dialog.DownloadDialog
 import com.sukisu.nova.ui.util.*
 import top.yukonga.miuix.kmp.basic.SnackbarHostState as MiuixSnackbarHostState
+import androidx.compose.ui.unit.dp
+
+private const val LSPOSED_BANNER = "刷机有风险，ROOT需谨慎。\n数据不备份，机主两行泪。"
+private const val LSPOSED_DISCLAIMER =
+    "我已了解刷入模块可能导致数据丢失或设备损坏，由此产生的一切后果由本人自行承担，与作者无关。"
 
 @Composable
 fun InstallScreen(
@@ -72,6 +89,24 @@ fun InstallScreen(
     var probeJob by remember { mutableStateOf<Job?>(null) }
     val loadingDialog = rememberLoadingDialog()
     val confirmDialog = rememberConfirmDialog()
+    var showLsposedDisclaimer by rememberSaveable { mutableStateOf(false) }
+    var lsposedDisclaimerText by rememberSaveable { mutableStateOf("") }
+    var lsposedDisclaimerSeconds by rememberSaveable { mutableIntStateOf(5) }
+    var lsposedBusy by rememberSaveable { mutableStateOf(false) }
+    var lsposedDone by rememberSaveable { mutableStateOf(false) }
+    var lsposedSummary by rememberSaveable {
+        mutableStateOf("官方 LSPosed + ZygiskNext")
+    }
+
+    LaunchedEffect(showLsposedDisclaimer) {
+        if (showLsposedDisclaimer) {
+            lsposedDisclaimerSeconds = 5
+            while (lsposedDisclaimerSeconds > 0) {
+                delay(1000)
+                lsposedDisclaimerSeconds--
+            }
+        }
+    }
 
     val installMethodState = rememberSaveable { mutableStateOf<InstallMethod?>(null) }
     var installMethod by installMethodState
@@ -183,23 +218,8 @@ fun InstallScreen(
     val downloadFileMsg = stringResource(id = R.string.download_dialog_msg)
 
     val horizonKernelSummary = stringResource(R.string.horizon_kernel_summary)
-    val installMethodOptions = remember(rootAvailable, isAbDevice, isGkiDevice, selectFileTip, downloadFileMsg, horizonKernelSummary) {
-        buildList {
-            // LKM boot-image patching needs a GKI 5.10+ kernel. Pre-5.10
-            // kernels cannot load the bundled module, so only AnyKernel3
-            // (kernel image replacement) is offered there.
-            if (isGkiDevice) {
-                add(InstallMethod.SelectFile(summary = selectFileTip))
-                add(InstallMethod.DownloadFile(summary = downloadFileMsg))
-                if (rootAvailable) {
-                    add(InstallMethod.DirectInstall)
-                    if (isAbDevice) add(InstallMethod.DirectInstallToInactiveSlot)
-                }
-            }
-            if (rootAvailable) {
-                add(InstallMethod.HorizonKernel(summary = horizonKernelSummary))
-            }
-        }
+    val installMethodOptions = remember(lsposedSummary) {
+        listOf(InstallMethod.Lsposed(summary = lsposedSummary))
     }
 
     // AnyKernel3 状态
@@ -255,6 +275,59 @@ fun InstallScreen(
         }
     }
 
+    fun startLsposedInstall() {
+        lsposedBusy = true
+        lsposedDone = false
+        lsposedSummary = "正在检查 root 权限…"
+        scope.launch {
+            try {
+                if (!LsposedInstaller.hasRoot()) {
+                    lsposedBusy = false
+                    lsposedSummary = "未检测到 root 权限"
+                    return@launch
+                }
+                val rootKind = LsposedInstaller.detectRoot()
+                if (rootKind == LsposedInstaller.RootKind.UNKNOWN) {
+                    throw LsposedInstaller.InstallerException("未检测到 Magisk、APatch 或 KernelSU")
+                }
+                lsposedSummary = "正在下载 LSPosed…"
+                val lsposed = LsposedInstaller.download(
+                    context,
+                    LsposedInstaller.LSPOSED_URL,
+                    "lsposed.zip",
+                )
+                lsposedSummary = "正在下载 ZygiskNext…"
+                val zygiskNext = LsposedInstaller.download(
+                    context,
+                    LsposedInstaller.ZYGISK_NEXT_URL,
+                    "zygisk-next.zip",
+                )
+                lsposedSummary = "正在刷入 ZygiskNext（${rootKind.label}）…"
+                LsposedInstaller.flash(rootKind, zygiskNext).getOrThrow()
+                lsposedSummary = "正在刷入 LSPosed（${rootKind.label}）…"
+                LsposedInstaller.flash(rootKind, lsposed).getOrThrow()
+                lsposedBusy = false
+                lsposedDone = true
+                lsposedSummary = "安装完成，请重启"
+            } catch (error: Exception) {
+                lsposedBusy = false
+                lsposedDone = false
+                lsposedSummary = "安装失败：${error.message ?: "未知错误"}"
+            }
+        }
+    }
+
+    fun rebootAfterLsposedInstall() {
+        lsposedBusy = true
+        lsposedSummary = "正在重启…"
+        scope.launch {
+            if (!LsposedInstaller.reboot()) {
+                lsposedBusy = false
+                lsposedSummary = "重启失败，请手动重启设备"
+            }
+        }
+    }
+
     val blockModulesInvalidMessage = stringResource(R.string.install_block_modules_invalid)
     val doInstall: () -> Unit = {
         val wantKpmModule =
@@ -284,6 +357,7 @@ fun InstallScreen(
                     val moduleStep =
                         if (wantKpmModule) FlashIt.InstallKpmModule(kpmKernelModuleUri) else null
                     when (method) {
+                        is InstallMethod.Lsposed -> Unit
                         is InstallMethod.HorizonKernel -> {
                             method.uri?.let { uri ->
                                 navigator.push(
@@ -524,6 +598,8 @@ fun InstallScreen(
         spoofEnabled = spoofEnabled,
         spoofRelease = spoofRelease,
         spoofVersion = spoofVersion,
+        lsposedBusy = lsposedBusy,
+        lsposedDone = lsposedDone,
     )
     val actions = InstallScreenActions(
         onBack = dropUnlessResumed { navigator.pop() },
@@ -532,6 +608,10 @@ fun InstallScreen(
                 anyKernel3State.onHorizonKernelSelected(method)
             } else {
                 installMethod = method
+                if (method is InstallMethod.Lsposed && !lsposedBusy && !lsposedDone) {
+                    lsposedDisclaimerText = ""
+                    showLsposedDisclaimer = true
+                }
             }
         },
         onDownloadFile = {
@@ -560,19 +640,28 @@ fun InstallScreen(
             }
         },
         onNext = {
-            val isLkmSelected = lkmSelection != LkmSelection.KmiNone
-            val isKmiUnknown = currentKmi.isBlank()
-            val isKmiUnresolved = when (installMethod) {
-                // The download flow extracts the KMI itself; no manual
-                // selection needed.
-                is InstallMethod.DownloadFile -> false
-                is InstallMethod.SelectFile -> true
-                else -> isKmiUnknown
-            }
-            if (!isStandaloneKpm && !isStandaloneKpmModule && isGkiDevice && !isLkmSelected && isKmiUnresolved && installMethod !is InstallMethod.HorizonKernel) {
-                showChooseKmiDialog.value = true
+            if (installMethod is InstallMethod.Lsposed) {
+                if (lsposedDone) {
+                    rebootAfterLsposedInstall()
+                } else if (!lsposedBusy) {
+                    lsposedDisclaimerText = ""
+                    showLsposedDisclaimer = true
+                }
             } else {
-                onInstall()
+                val isLkmSelected = lkmSelection != LkmSelection.KmiNone
+                val isKmiUnknown = currentKmi.isBlank()
+                val isKmiUnresolved = when (installMethod) {
+                    // The download flow extracts the KMI itself; no manual
+                    // selection needed.
+                    is InstallMethod.DownloadFile -> false
+                    is InstallMethod.SelectFile -> true
+                    else -> isKmiUnknown
+                }
+                if (!isStandaloneKpm && !isStandaloneKpmModule && isGkiDevice && !isLkmSelected && isKmiUnresolved && installMethod !is InstallMethod.HorizonKernel) {
+                    showChooseKmiDialog.value = true
+                } else {
+                    onInstall()
+                }
             }
         },
         onAdvancedOptionsClicked = {
@@ -674,5 +763,56 @@ fun InstallScreen(
     when (LocalUiMode.current) {
         UiMode.Miuix -> InstallScreenMiuix(state, actions, miuixSnackbarHost)
         UiMode.Material -> InstallScreenMaterial(state, actions, snackbarHost)
+    }
+
+    if (showLsposedDisclaimer) {
+        val canConfirm = lsposedDisclaimerText == LSPOSED_DISCLAIMER &&
+            lsposedDisclaimerSeconds == 0
+        AlertDialog(
+            onDismissRequest = { showLsposedDisclaimer = false },
+            title = { Text("免责声明") },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Text(
+                        LSPOSED_BANNER,
+                        color = MaterialTheme.colorScheme.error,
+                        fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
+                    )
+                    Text(LSPOSED_DISCLAIMER)
+                    Text("请完整输入上面的免责文本，并等待倒计时结束后确认。")
+                    OutlinedTextField(
+                        value = lsposedDisclaimerText,
+                        onValueChange = { lsposedDisclaimerText = it },
+                        label = { Text("输入免责文本") },
+                        modifier = Modifier.fillMaxWidth(),
+                        minLines = 4,
+                    )
+                    Text(
+                        if (lsposedDisclaimerSeconds > 0) {
+                            "请等待 ${lsposedDisclaimerSeconds} 秒"
+                        } else {
+                            "已可确认"
+                        },
+                        color = if (lsposedDisclaimerSeconds > 0) {
+                            MaterialTheme.colorScheme.onSurfaceVariant
+                        } else {
+                            MaterialTheme.colorScheme.primary
+                        },
+                    )
+                }
+            },
+            confirmButton = {
+                TextButton(
+                    enabled = canConfirm,
+                    onClick = {
+                        showLsposedDisclaimer = false
+                        startLsposedInstall()
+                    },
+                ) { Text("我同意并安装") }
+            },
+            dismissButton = {
+                TextButton(onClick = { showLsposedDisclaimer = false }) { Text("取消") }
+            },
+        )
     }
 }

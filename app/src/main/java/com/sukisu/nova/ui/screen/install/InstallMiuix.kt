@@ -227,7 +227,9 @@ internal fun InstallScreenMiuix(
                     }
 
                     // LKM 上传（仅 GKI）
-                    if (isGkiDevice && uiState.installMethod !is InstallMethod.HorizonKernel) {
+                    if (uiState.installMethod != null && isGkiDevice &&
+                        uiState.installMethod !is InstallMethod.HorizonKernel &&
+                        uiState.installMethod !is InstallMethod.Lsposed) {
                         AppCard(
                             modifier = Modifier
                                 .fillMaxWidth()
@@ -280,7 +282,7 @@ internal fun InstallScreenMiuix(
                         }
                     }
 
-                    AppCard(
+                    if (uiState.installMethod != null && uiState.installMethod !is InstallMethod.Lsposed) AppCard(
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(top = 12.dp),
@@ -551,7 +553,7 @@ internal fun InstallScreenMiuix(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .padding(top = 12.dp),
-                            text = stringResource(id = R.string.install_next),
+                            text = stringResource(id = uiState.nextLabel),
                             enabled = uiState.canInstall,
                             colors = ButtonDefaults.textButtonColorsPrimary(),
                             onClick = actions.onNext
@@ -633,6 +635,7 @@ private fun SelectInstallMethod(
             is InstallMethod.SelectFile -> onSelectBootImage(option)
             is InstallMethod.HorizonKernel -> onSelectBootImage(option)
             is InstallMethod.DownloadFile -> onDownloadFile()
+            is InstallMethod.Lsposed -> onSelected(option)
             is InstallMethod.DirectInstall -> onSelected(option)
             is InstallMethod.DirectInstallToInactiveSlot -> confirmDialog.showConfirm(dialogTitle, dialogContent)
         }

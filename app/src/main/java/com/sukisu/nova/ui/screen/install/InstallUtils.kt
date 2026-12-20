@@ -24,6 +24,11 @@ sealed class InstallMethod : Parcelable {
         override val summary: String?
     ) : InstallMethod()
 
+    data class Lsposed(
+        @get:StringRes override val label: Int = R.string.install_lsposed,
+        override val summary: String? = null,
+    ) : InstallMethod()
+
     data object DirectInstall : InstallMethod() {
         override val label: Int
             get() = R.string.direct_install

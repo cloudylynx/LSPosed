@@ -129,7 +129,7 @@ internal fun InstallScreenMaterial(
                 onSelectBootImage = actions.onSelectBootImage,
             )
 
-            SegmentedColumn(
+            if (uiState.installMethod != null && uiState.installMethod !is InstallMethod.Lsposed) SegmentedColumn(
                 modifier = Modifier.padding(horizontal = 16.dp),
                 content = buildList {
                     val isDownload = uiState.installMethod is InstallMethod.DownloadFile
@@ -165,7 +165,8 @@ internal fun InstallScreenMaterial(
                             checked = uiState.forceBackup,
                         )
                     }
-                    if (isGkiDevice && uiState.installMethod !is InstallMethod.HorizonKernel) add {
+                    if (isGkiDevice && uiState.installMethod !is InstallMethod.HorizonKernel &&
+                        uiState.installMethod !is InstallMethod.Lsposed) add {
                         SegmentedListItem(
                             leadingContent = {
                                 IconTile(Icons.AutoMirrored.Filled.DriveFileMove, null)
@@ -198,7 +199,7 @@ internal fun InstallScreenMaterial(
                     }
                 }
             )
-            SegmentedColumn(
+            if (uiState.installMethod != null && uiState.installMethod !is InstallMethod.Lsposed) SegmentedColumn(
                 modifier = Modifier.padding(horizontal = 16.dp),
             ) {
                 item {
@@ -452,7 +453,7 @@ internal fun InstallScreenMaterial(
                     .padding(horizontal = 16.dp),
                 enabled = uiState.canInstall,
                 onClick = actions.onNext
-            ) { Text(stringResource(R.string.install_next)) }
+            ) { Text(stringResource(uiState.nextLabel)) }
         }
     }
 }
@@ -547,6 +548,7 @@ private fun SelectInstallMethod(
             is InstallMethod.SelectFile -> onSelectBootImage(option)
             is InstallMethod.HorizonKernel -> onSelectBootImage(option)
             is InstallMethod.DownloadFile -> onDownloadFile()
+            is InstallMethod.Lsposed -> onSelected(option)
             is InstallMethod.DirectInstall -> onSelected(option)
             is InstallMethod.DirectInstallToInactiveSlot -> confirmDialog.showConfirm(dialogTitle, dialogContent)
         }

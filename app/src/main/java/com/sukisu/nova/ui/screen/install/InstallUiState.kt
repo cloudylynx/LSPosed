@@ -1,6 +1,7 @@
 package com.sukisu.nova.ui.screen.install
 
 import androidx.compose.runtime.Immutable
+import com.sukisu.nova.R
 import com.sukisu.nova.ui.kernelFlash.KpmPatchOption
 import com.sukisu.nova.ui.util.LkmSelection
 import com.sukisu.nova.ui.util.vermagicMatchesKernel
@@ -41,13 +42,24 @@ internal data class InstallUiState(
     val spoofEnabled: Boolean = false,
     val spoofRelease: String,
     val spoofVersion: String,
+    val lsposedBusy: Boolean = false,
+    val lsposedDone: Boolean = false,
 ) {
     val kpmEnabled: Boolean get() = kpmPatchOption.enabled
     val canInstall: Boolean
-        get() = if (installMethod == null) {
+        get() = if (installMethod is InstallMethod.Lsposed) {
+            !lsposedBusy
+        } else if (installMethod == null) {
             canPatchKpm && rootAvailable &&
                 (kpmEnabled || (kpmKernelModuleAvailable && kpmKernelModuleEnabled))
         } else blockModulesValid
+
+    val nextLabel: Int
+        get() = if (installMethod is InstallMethod.Lsposed && lsposedDone) {
+            R.string.install_lsposed_reboot
+        } else {
+            R.string.install_next
+        }
     val canSelectKpmBoot: Boolean
         get() = rootAvailable && kpmEnabled && !kpmKernelModuleEnabled &&
             installMethod !is InstallMethod.HorizonKernel
