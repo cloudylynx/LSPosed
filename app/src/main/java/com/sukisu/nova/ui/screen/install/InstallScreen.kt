@@ -7,6 +7,7 @@ import android.content.Intent
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -778,7 +779,9 @@ fun InstallScreen(
                         color = MaterialTheme.colorScheme.error,
                         fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
                     )
-                    Text(LSPOSED_DISCLAIMER)
+                    SelectionContainer {
+                        Text(LSPOSED_DISCLAIMER)
+                    }
                     Text("请完整输入上面的免责文本，并等待倒计时结束后确认。")
                     OutlinedTextField(
                         value = lsposedDisclaimerText,
