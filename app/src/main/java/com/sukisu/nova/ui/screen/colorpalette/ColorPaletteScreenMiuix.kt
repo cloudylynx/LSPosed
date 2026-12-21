@@ -203,9 +203,9 @@ fun ColorPaletteScreenMiuix(
     var homeStatusScaleDraft by remember { mutableFloatStateOf(state.homeStatusScale) }
     var homePillScaleDraft by remember { mutableFloatStateOf(state.homePillScale) }
     var homeStatusWidthDraft by remember { mutableFloatStateOf(state.homeStatusWidthFraction) }
-    val sliderCommitted = remember { mutableIntStateOf(0) }
-    // Values changed outside the sliders (import, reset, AI bridge) replace the drafts. Reads the
-    // counter so finishing a drag does not re-run this and yank the thumbs.
+    // Values changed outside the sliders (import, reset, AI bridge) replace the drafts. The
+    // projected ColorPaletteUiState is the synchronization source; triggering this effect from
+    // onValueChangeFinished as well can run it against the previous projection and undo the draft.
     LaunchedEffect(
         state.cardBackgroundAlphaPercent,
         state.customBackgroundBlurPercent,
@@ -213,7 +213,6 @@ fun ColorPaletteScreenMiuix(
         state.homeStatusScale,
         state.homePillScale,
         state.homeStatusWidthFraction,
-        sliderCommitted.intValue,
     ) {
         if (cardAlphaDraft.roundToInt() != state.cardBackgroundAlphaPercent) {
             cardAlphaDraft = state.cardBackgroundAlphaPercent.toFloat()
@@ -930,7 +929,6 @@ fun ColorPaletteScreenMiuix(
                                                 onValueChangeFinished = {
                                                     val percent = cardAlphaDraft.roundToInt()
                                                     cardAlphaDraft = percent.toFloat()
-                                                    sliderCommitted.intValue += 1
                                                     actions.onSetCardBackgroundAlphaPercent(percent)
                                                 },
                                             )
@@ -947,7 +945,6 @@ fun ColorPaletteScreenMiuix(
                                                 onValueChangeFinished = {
                                                     val percent = blurDraft.roundToInt()
                                                     blurDraft = percent.toFloat()
-                                                    sliderCommitted.intValue += 1
                                                     actions.onSetCustomBackgroundBlurPercent(percent)
                                                 },
                                             )
@@ -964,7 +961,6 @@ fun ColorPaletteScreenMiuix(
                                                 onValueChangeFinished = {
                                                     val percent = scrimDraft.roundToInt()
                                                     scrimDraft = percent.toFloat()
-                                                    sliderCommitted.intValue += 1
                                                     actions.onSetCustomBackgroundScrimPercent(percent)
                                                 },
                                                 startLabel = stringResource(id = R.string.settings_background_scrim_darker),
